@@ -39,7 +39,12 @@ const corsOptions = {
       'http://localhost:3000',
     ];
     // Allow requests with no origin (mobile apps, curl, Postman)
-    if (!origin || allowed.includes(origin)) {
+    // Allow all vercel.app subdomains (preview deployments)
+    if (
+      !origin ||
+      allowed.includes(origin) ||
+      /^https:\/\/.*\.vercel\.app$/.test(origin)
+    ) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
