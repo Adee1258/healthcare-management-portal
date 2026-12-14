@@ -13,7 +13,7 @@ const DoctorProfileEdit = () => {
   const { user, loading: authLoading } = useSelector((s) => s.auth);
   const { myProfile, loading } = useSelector((s) => s.doctors);
   const [activeTab, setActiveTab] = useState('basic');
-  const [basicForm, setBasicForm] = useState({ firstName: '', lastName: '', phone: '' });
+  const [basicForm, setBasicForm] = useState({ firstName: '', lastName: '', phone: '', avatar: '', avatarPreview: '' });
   const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirm: '' });
   const [pwLoading, setPwLoading] = useState(false);
   const [profileForm, setProfileForm] = useState({
@@ -28,7 +28,7 @@ const DoctorProfileEdit = () => {
   }, [user, dispatch]);
 
   useEffect(() => {
-    if (user) setBasicForm({ firstName: user.firstName || '', lastName: user.lastName || '', phone: user.phone || '' });
+    if (user) setBasicForm({ firstName: user.firstName || '', lastName: user.lastName || '', phone: user.phone || '', avatar: '', avatarPreview: '' });
     if (myProfile) {
       setProfileForm({
         specialization: myProfile.specialization || '',
@@ -45,7 +45,9 @@ const DoctorProfileEdit = () => {
 
   const handleBasicSave = (e) => {
     e.preventDefault();
-    dispatch(updateProfile(basicForm));
+    const payload = { firstName: basicForm.firstName, lastName: basicForm.lastName, phone: basicForm.phone };
+    if (basicForm.avatar) payload.avatar = basicForm.avatar;
+    dispatch(updateProfile(payload));
   };
 
   const handleProfileSave = async (e) => {
@@ -91,8 +93,15 @@ const DoctorProfileEdit = () => {
 
       {/* Profile header */}
       <div className="card flex items-center gap-5">
-        <div className="w-20 h-20 bg-blue-700 rounded-2xl flex items-center justify-center text-white font-bold text-2xl flex-shrink-0">
-          {user?.firstName?.[0]}{user?.lastName?.[0]}
+        <div className="relative w-20 h-20 flex-shrink-0">
+          <div className="w-20 h-20 rounded-2xl overflow-hidden"
+            style={{ boxShadow: '0 4px 16px rgba(8,145,178,0.25)', border: '2px solid rgba(8,145,178,0.15)' }}>
+            {user?.avatar
+              ? <img src={user.avatar} alt={`${user?.firstName} ${user?.lastName}`} className="w-full h-full object-cover" />
+              : <div className="w-full h-full bg-blue-700 flex items-center justify-center text-white font-bold text-2xl">
+                  {user?.firstName?.[0]}{user?.lastName?.[0]}
+                </div>}
+          </div>
         </div>
         <div>
           <h2 className="text-xl font-bold text-gray-900">Dr. {user?.firstName} {user?.lastName}</h2>
@@ -123,6 +132,40 @@ const DoctorProfileEdit = () => {
       {activeTab === 'basic' && (
         <form onSubmit={handleBasicSave} className="card space-y-4">
           <h2 className="section-title">Basic Information</h2>
+
+          {/* Avatar upload */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">Profile Picture</label>
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-2xl overflow-hidden flex-shrink-0 border-2 border-slate-200">
+                {basicForm.avatarPreview || user?.avatar
+                  ? <img src={basicForm.avatarPreview || user.avatar} alt="avatar" className="w-full h-full object-cover" />
+                  : <div className="w-full h-full bg-blue-700 flex items-center justify-center text-white font-bold text-xl">
+                      {user?.firstName?.[0]}{user?.lastName?.[0]}
+                    </div>}
+              </div>
+              <div>
+                <label htmlFor="avatarInput"
+                  className="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 transition-colors">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                      d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  Change Photo
+                </label>
+                <input id="avatarInput" type="file" accept="image/*" className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    if (file.size > 5 * 1024 * 1024) { toast.error('Image must be under 5MB'); return; }
+                    const reader = new FileReader();
+                    reader.onloadend = () => setBasicForm((p) => ({ ...p, avatar: reader.result, avatarPreview: reader.result }));
+                    reader.readAsDataURL(file);
+                  }} />
+                <p className="text-xs text-slate-400 mt-1">JPG, PNG · Max 5MB</p>
+              </div>
+            </div>
+          </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>

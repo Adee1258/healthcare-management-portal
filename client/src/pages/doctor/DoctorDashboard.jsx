@@ -164,9 +164,14 @@ const DoctorDashboard = () => {
             <div className="card">
               <h2 className="section-title mb-4">My Profile</h2>
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-white font-black text-xl flex-shrink-0"
-                  style={{ background:'linear-gradient(135deg,#0891b2,#0d9488)', boxShadow:'0 4px 16px rgba(8,145,178,0.3)' }}>
-                  {user?.firstName?.[0]}{user?.lastName?.[0]}
+                <div className="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0"
+                  style={{ boxShadow: '0 4px 16px rgba(8,145,178,0.3)', border: '2px solid rgba(8,145,178,0.2)' }}>
+                  {user?.avatar
+                    ? <img src={user.avatar} alt={`${user?.firstName} ${user?.lastName}`} className="w-full h-full object-cover" />
+                    : <div className="w-full h-full flex items-center justify-center text-white font-black text-xl"
+                        style={{ background: 'linear-gradient(135deg,#0891b2,#0d9488)' }}>
+                        {user?.firstName?.[0]}{user?.lastName?.[0]}
+                      </div>}
                 </div>
                 <div>
                   <p className="font-black text-slate-900 text-sm">Dr. {user?.firstName} {user?.lastName}</p>

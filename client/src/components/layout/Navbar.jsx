@@ -179,9 +179,12 @@ const Navbar = ({ onMenuClick }) => {
         <div className="relative" ref={dropdownRef}>
           <button onClick={() => { setDropdownOpen(!dropdownOpen); setNotifOpen(false); }}
             className="flex items-center gap-2.5 pl-1 pr-3 py-1.5 rounded-xl hover:bg-slate-100 transition-all duration-150">
-            <div className="w-8 h-8 rounded-xl flex items-center justify-center text-white text-xs font-black flex-shrink-0"
-              style={{ background: rc.grad, boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
-              {initials}
+            <div className="w-8 h-8 rounded-xl flex-shrink-0 overflow-hidden"
+              style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
+              {user?.avatar
+                ? <img src={user.avatar} alt={initials} className="w-full h-full object-cover" />
+                : <div className="w-full h-full flex items-center justify-center text-white text-xs font-black"
+                    style={{ background: rc.grad }}>{initials}</div>}
             </div>
             <div className="hidden md:block text-left">
               <p className="text-sm font-semibold text-slate-900 leading-tight">{user?.firstName} {user?.lastName}</p>
@@ -199,9 +202,12 @@ const Navbar = ({ onMenuClick }) => {
             <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl shadow-deep border border-slate-100 z-50 animate-scale-in origin-top-right overflow-hidden">
               <div className="px-4 py-3.5 bg-gradient-to-br from-slate-50 to-indigo-50/40 border-b border-slate-100">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-sm font-black flex-shrink-0"
-                    style={{ background: rc.grad }}>
-                    {initials}
+                  <div className="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0"
+                    style={{ boxShadow: '0 2px 8px rgba(0,0,0,0.12)' }}>
+                    {user?.avatar
+                      ? <img src={user.avatar} alt={initials} className="w-full h-full object-cover" />
+                      : <div className="w-full h-full flex items-center justify-center text-white text-sm font-black"
+                          style={{ background: rc.grad }}>{initials}</div>}
                   </div>
                   <div className="min-w-0">
                     <p className="text-sm font-bold text-slate-900 truncate">{user?.firstName} {user?.lastName}</p>
