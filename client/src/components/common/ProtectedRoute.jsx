@@ -11,7 +11,7 @@ const ProtectedRoute = ({ allowedRoles }) => {
   }
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {
-    const redirectMap = { admin: '/admin/dashboard', doctor: '/doctor/dashboard', patient: '/patient/dashboard' };
+    const redirectMap = { doctor: '/doctor/dashboard' };
     return <Navigate to={redirectMap[user.role] || '/login'} replace />;
   }
 
