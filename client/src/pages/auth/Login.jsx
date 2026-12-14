@@ -11,9 +11,7 @@ const features = [
 ];
 
 const quickLogins = [
-  { role: 'Admin',   email: 'admin@healthcare.com',         password: 'password123', color: 'from-violet-500 to-purple-600',  icon: '🛡️' },
-  { role: 'Doctor',  email: 'sarah.johnson@healthcare.com', password: 'password123', color: 'from-cyan-500 to-blue-600',      icon: '🩺' },
-  { role: 'Patient', email: 'john.smith@email.com',         password: 'password123', color: 'from-emerald-500 to-teal-600',   icon: '👤' },
+  { role: 'Doctor',  email: 'sarah.johnson@healthcare.com', password: 'password123', color: 'from-cyan-500 to-blue-600', icon: '🩺' },
 ];
 
 const Login = () => {
@@ -30,8 +28,7 @@ const Login = () => {
     const res = await dispatch(login({ email: ql.email, password: ql.password }));
     setQuickLoading('');
     if (res.meta.requestStatus === 'fulfilled') {
-      const role = res.payload.user.role;
-      navigate({ admin: '/admin/dashboard', doctor: '/doctor/dashboard', patient: '/patient/dashboard' }[role] || '/');
+      navigate('/doctor/dashboard');
     }
   };
 
@@ -45,8 +42,7 @@ const Login = () => {
     e.preventDefault();
     const res = await dispatch(login(form));
     if (res.meta.requestStatus === 'fulfilled') {
-      const role = res.payload.user.role;
-      navigate({ admin: '/admin/dashboard', doctor: '/doctor/dashboard', patient: '/patient/dashboard' }[role] || '/');
+      navigate('/doctor/dashboard');
     }
   };
 
