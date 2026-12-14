@@ -1,6 +1,5 @@
 const Appointment = require('../models/Appointment');
 const Doctor = require('../models/Doctor');
-const Patient = require('../models/Patient');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
 const { successResponse, errorResponse, paginatedResponse } = require('../utils/apiResponse');
@@ -58,13 +57,13 @@ const bookAppointment = async (req, res) => {
       return errorResponse(res, 'You already have an appointment with this doctor on this day', 409);
     }
 
-    const patientProfile = await Patient.findOne({ user: req.user._id });
+    const patientProfile = null;
 
     const appointment = await Appointment.create({
       patient: req.user._id,
       doctor: doctorProfile.user._id,
       doctorProfile: doctorProfile._id,
-      patientProfile: patientProfile?._id,
+      patientProfile: null,
       date: appointmentDate,
       timeSlot,
       type: type || 'in-person',
@@ -76,9 +75,6 @@ const bookAppointment = async (req, res) => {
 
     // Update doctor's total appointments
     await Doctor.findByIdAndUpdate(doctorId, { $inc: { totalAppointments: 1 } });
-    if (patientProfile) {
-      await Patient.findByIdAndUpdate(patientProfile._id, { $inc: { totalAppointments: 1 } });
-    }
 
     const populatedAppointment = await Appointment.findById(appointment._id)
       .populate('patient', 'firstName lastName email phone')

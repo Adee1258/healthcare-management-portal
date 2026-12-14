@@ -19,7 +19,7 @@ import DoctorMedicalRecords from './pages/doctor/DoctorMedicalRecords';
 import DoctorProfileEdit from './pages/doctor/DoctorProfileEdit';
 import DoctorSchedule from './pages/doctor/DoctorSchedule';
 import AddMedicalRecord from './pages/doctor/AddMedicalRecord';
-import AppointmentDetail from './pages/patient/AppointmentDetail';
+import AppointmentDetail from './pages/doctor/AppointmentDetail';
 
 // Common
 import NotificationsPage from './pages/NotificationsPage';

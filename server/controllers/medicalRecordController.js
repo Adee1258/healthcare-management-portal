@@ -1,5 +1,4 @@
 const MedicalRecord = require('../models/MedicalRecord');
-const Patient = require('../models/Patient');
 const Doctor = require('../models/Doctor');
 const Notification = require('../models/Notification');
 const { successResponse, errorResponse, paginatedResponse } = require('../utils/apiResponse');
@@ -20,11 +19,11 @@ const createRecord = async (req, res) => {
       return errorResponse(res, 'Doctor profile not found', 404);
     }
 
-    const patientProfile = await Patient.findOne({ user: patientId });
+    const patientProfile = null;
 
     const record = await MedicalRecord.create({
       patient: patientId,
-      patientProfile: patientProfile?._id,
+      patientProfile: null,
       doctor: req.user._id,
       doctorProfile: doctorProfile._id,
       appointment: appointmentId,

@@ -1,6 +1,5 @@
 const User = require('../models/User');
 const Doctor = require('../models/Doctor');
-const Patient = require('../models/Patient');
 const Notification = require('../models/Notification');
 const { generateAccessToken, generateRefreshToken, verifyToken } = require('../utils/generateToken');
 const { successResponse, errorResponse } = require('../utils/apiResponse');
@@ -21,9 +20,7 @@ const register = async (req, res) => {
     const user = await User.create({ firstName, lastName, email, password, role, phone, avatar });
 
     // Create role-specific profile
-    if (role === 'patient') {
-      await Patient.create({ user: user._id });
-    } else if (role === 'doctor') {
+    if (role === 'doctor') {
       const { specialization, licenseNumber, experience, consultationFee } = req.body;
       if (!specialization || !licenseNumber || !experience || !consultationFee) {
         await User.findByIdAndDelete(user._id);
@@ -110,8 +107,6 @@ const login = async (req, res) => {
     let profile = null;
     if (user.role === 'doctor') {
       profile = await Doctor.findOne({ user: user._id });
-    } else if (user.role === 'patient') {
-      profile = await Patient.findOne({ user: user._id });
     }
 
     const userData = {
@@ -170,8 +165,6 @@ const getMe = async (req, res) => {
 
     if (user.role === 'doctor') {
       profile = await Doctor.findOne({ user: user._id });
-    } else if (user.role === 'patient') {
-      profile = await Patient.findOne({ user: user._id });
     }
 
     return successResponse(res, { ...user.toJSON(), profile }, 'User data retrieved');
